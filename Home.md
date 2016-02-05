@@ -1,10 +1,10 @@
 IPFIXify reads ordinary text based log files, receives syslogs, parses Windows EventLogs, collects System Metrics, and more. Once collected, IPFIXify uses the IPFIX Protocol to send flows to an IPFIX Collector.
 
-* [What should I know before I get started?](https://github.com/plixer/ipfixify/wiki/Prerequisites)
+* [Getting Started](https://github.com/plixer/ipfixify/wiki/Getting-Started)
 * How do I compile the source?
 * What can I do with IPFIXify?
 * I need help understanding the ipfixify.cfg file
 * [What IPFIX collectors are compatible with IPFIXify?](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
-* I'd like to see some example reports
+* [I'd like to see some example reports](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 
-Plixer would like to thank everyone who has helped shaped our products and this project into the awesome platform it is today. Happy IPFIXifying!
+[Plixer](https://www.plixer.com) would like to thank everyone who has helped shaped our products and this project into the awesome platform it is today. Happy IPFIXifying!
