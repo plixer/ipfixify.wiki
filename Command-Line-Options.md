@@ -1,4 +1,4 @@
-## Command Line Options available
+### EXAMPLE
 
 `./ipfixify.exe --install [auto] --name="svcname" [--config=path/ipfixify.cfg] [--file=[path/tofile] || --syslog [IP:PORT] || -sysmetrics || -stream [IP:PORT] || -honeynet [IP:PORT] ]`
 
