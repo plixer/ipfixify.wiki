@@ -1,4 +1,4 @@
-These examples are provided AS IS ready to deployed or to be used as a learning tool.
+These examples are provided AS IS ready to deployed or used as a learning tool.
 
 ![How IPFIXify Works](https://www.plixer.com/images/ipfixify_sm.JPG)
 
