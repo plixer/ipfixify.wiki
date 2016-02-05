@@ -25,10 +25,17 @@ The following options are currently supported and are listed in alphabetical ord
 Option | Mode | Description
 ------ | ---- | -----------
 collector | All | The IP Address/Hostname and port of the IPFIX Collector(s). Multiple collectors can be specified on additional lines collector=10.1.4.19:4739
-column | All | Defines the IPFIX column information in CSV format. If a field doesn't apply to the element, simply pass "". format is `"PEN","ElmentID","Length","Name","Desc","DataType","Semantics","Units","RangeBegin","RangeEnd"`. Each column is defined on a new line
-originator | Most | IPFIXify wants to report the source (IP or Host) that generated the flows. If its deteremined not to be a local machine that flows represent, then use the following field to identify where to get that information. If there is no column to represent a flow, leave this option present, but blank (i.e. `originator=`)
+column | All | Defines the IPFIX column information in CSV format. If a field doesn't apply to the element, simply pass "". format is `"PEN", "ElementID", "Length", "Name", "Desc", "DataType", "Semantics", "Units", "RangeBegin", "RangeEnd"`. Each column is defined on a new line
+credentials | SysMetrics | When accessing remote machines, use the supplied credentials. This is encoded. Execute the ` ipfixify.exe --credentials=[PATH/TO/CFG]` to encode a username and password into the configuration file.
+delimiter | TailMode | Define how the data is delimited in the file. use SPACE and TAB for those special cases. Use `\|` to represent a PIPE. QUOTEDCSV for some CSV types. Otherwise define the literal delimiter. `delimiter=TAB`, `delimiter=,`
+eventlogs | SysMetrics | If true value, then System, Security, and Application Eventlogs are collected. To disable, comment out the line or remove it.
+originator | Most | IPFIXify wants to report the source (IP or Host) that generated the flows. If its determined not to be a local machine that flows represent, then use the following field to identify where to get that information. If there is no column to represent a flow, leave this option present, but blank (i.e. `originator=`)
+pingtimeout | SysMetrics | The number of seconds to try and ping a host during the process of verifying a member is reachable. If 0 is used, then the ping test is ignored.
+pollingthreads | SysMetrics | The number of threads to gather data from the members who responded. For a small list of members, use a small number (e.g. 1 - 3). The more threads used, the more memory will be consumed by IPFIXify.
+storageAvailability | SysMetrics | If true, then disk availability is collected. To disable, comment out the line or remove it.
 
-
+testinterval | SysMetrics | Number of minutes between ping and connectivity tests of members. The default is 60 minutes
+vitals | SysMetrics | If true, then CPU, Memory, and Number of processes running is collected. To disable, comment out the line or remove it.
 
 ### More Examples
 
