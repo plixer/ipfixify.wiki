@@ -3,7 +3,7 @@ IPFIXify reads ordinary text based log files, receives syslogs, parses Windows E
 * [Getting Started](https://github.com/plixer/ipfixify/wiki/Getting-Started)
 * [How do I compile the source?](https://github.com/plixer/ipfixify/wiki/Compiling-the-Agent)
 * [What can I do with IPFIXify?](https://github.com/plixer/ipfixify/wiki/What-can-I-do-with-IPFIXify%3F)
-* I need help understanding the ipfixify.cfg file
+* [I need help understanding the ipfixify.cfg file](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg)
 * [What IPFIX collectors are compatible with IPFIXify?](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 * [I'd like to see some example reports](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 
