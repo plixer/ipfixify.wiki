@@ -7,4 +7,4 @@ IPFIXify reads ordinary text based log files, receives syslogs, parses Windows E
 * [What IPFIX collectors are compatible with IPFIXify?](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 * [I'd like to see some example reports](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 
-[Plixer](https://www.plixer.com) would like to thank everyone who has helped shaped our products and this project into the awesome platform it is today. Happy IPFIXifying!
+<a href="https://www.plixer.com" target="_blank">Plixer</a> would like to thank everyone who has helped shaped our products and this project into the awesome platform it is today. Happy IPFIXifying!
