@@ -2,9 +2,9 @@
 
 A firm understanding of PENs, templates, elements, flows, option templates, and data templates will be required to take full advantage of IPFIXify.
 
-For more information on the IPFIX Protocol, visit [here](https://en.wikipedia.org/wiki/IP_Flow_Information_Export).
+For more information on the IPFIX Protocol, visit <a href="https://en.wikipedia.org/wiki/IP_Flow_Information_Export" target="_blank">here</a>.
 
-It is highly recommended that if you decide to build your own configurations, that you acquire a PEN (Private Enterprise Number). The application can be found at [here](http://pen.iana.org/pen/PenApplication.page).
+It is highly recommended that if you decide to build your own configurations, that you acquire a PEN (Private Enterprise Number). The application can be found at <a href="http://pen.iana.org/pen/PenApplication.page" target="_blank">here</a>.
 
 After embarking on your crash course in IPFIX, getting started requires 3 components.
 
