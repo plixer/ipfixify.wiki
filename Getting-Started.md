@@ -18,7 +18,7 @@ Although the configuration file can have any name, ipfixify.cfg is traditionally
 
 There are some basic elements such as where to send the data (i.e. IPFIX Collector(s)), mode options, and what elements will be used to represent the data.
 
-The configuration file is referenced via the agent's --config option.
+The configuration file is referenced via the agent's [--config option](https://github.com/plixer/ipfixify/wiki/Command-Line-Options).
 
 #### The Collector
 
