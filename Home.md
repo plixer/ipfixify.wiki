@@ -6,7 +6,7 @@ IPFIXify reads ordinary text based log files, receives syslogs, parses Windows E
 * How do I compile the source?
 * What can I do with IPFIXify?
 * I need help understanding the ipfixify.cfg file
-* [What IPFIX collectors are compatible with IPFIXify?](https://github/plixer/ipfixify/wiki/Collectors)
+* [What IPFIX collectors are compatible with IPFIXify?](https://github.com/plixer/ipfixify/wiki/Compatible-Collectors)
 * I'd like to see some example reports
 
 # Thank you!
