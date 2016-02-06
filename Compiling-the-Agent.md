@@ -14,7 +14,7 @@ Next, installing <a href="http://www.activestate.com/activeperl" target="_blank"
 
 ### Compiling on Microsoft Windows
 
-In addition to the prerequisites above, the following steps need to be complete:
+In addition to the prerequisites above, the following steps will create a Windows x64 executable:
 
 1. Install the <a href="https://code.activestate.com/ppm/dmake/" target="_blank">dmake</a> package. 
 2. Edit the `build.bat` and update any path statements to match the local repository directory.
@@ -37,4 +37,13 @@ All the source files for the DLL can be found in the `app_src/EventLogParser` di
 
 ### Compiling on Linux
 
-In addition to the Prerequisites above, 
+In addition to the prerequisites above, the following steps will create a Linux x64 executable:
+
+1. Install the `make` package using the package manager for the Linux distribution (e.g. `apt-get` or `yum`). Depending on the distribution of Linux, other packages may be required as dependencies.
+2. Edit the `build.sh` and update any path statements to match the local repository directory.
+3. Verify the `build.sh` is executable (e.g. `chmod 755 ./build.sh`)
+4. From the main repository directory execute: `./build.sh`
+
+The packager will process and create the binary. Once completed, the compiled `ipfixify.exe` can be found in the `bin/` directory.
+
+These steps have been tested on CentOS 6. Binaries compiled from this server have also been successfully used on Ubuntu. This page will be updated as more distributions are tested.
