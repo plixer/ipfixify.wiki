@@ -1,6 +1,6 @@
 IPFIXify has different modes depending on what kind of information it needs to interpret. The following modes are part of the current agent:
 
-* To-Do [Data Streaming](https://github.com/plixer/ipfixify/wiki/Data-Streaming)
+* [Data Streaming](https://github.com/plixer/ipfixify/wiki/Data-Streaming)
 * To-Do [Honeynet Logging](https://github.com/plixer/ipfixify/wiki/Honeynet-Logging)
 * [Syslog Receiver](https://github.com/plixer/ipfixify/wiki/Syslog-Receiver)
 * [System Metrics](https://github.com/plixer/ipfixify/wiki/System-Metrics)
