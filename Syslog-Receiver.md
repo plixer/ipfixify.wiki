@@ -34,7 +34,9 @@ The following option templates are exported by IPFIXify in this mode:
 
 When a syslog is received, the raw message is passed to the IPFIXify parser.
 
-`Feb  5 13:46:50 10.1.1.251 id=firewall sn=0017C5E023B8 time="2016-02-05 13:47:11" fw=64.140.243.133 pri=5 c=0 m=1197 msg="Nat Mapping" sess=None n=61425206 src=10.1.9.1:60777:X0 dst=192.168.192.60:53:X1:somewhere.over.rainbow note="Source: 10.1.87.13, 38586, Destination: 192.168.192.60, 53, Protocol: 17"`
+```
+Feb  5 13:46:50 10.1.1.251 id=firewall sn=0017C5E023B8 time="2016-02-05 13:47:11" fw=64.140.243.133 pri=5 c=0 m=1197 msg="Nat Mapping" sess=None n=61425206 src=10.1.9.1:60777:X0 dst=192.168.192.60:53:X1:somewhere.over.rainbow note="Source: 10.1.87.13, 38586, Destination: 192.168.192.60, 53, Protocol: 17"
+```
 
 The parser then breaks each syslog up into flows using these IPFIX Elements:
 
