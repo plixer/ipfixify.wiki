@@ -1,6 +1,6 @@
 In most modes, a configuration file is required to define how IPFIXify should behave. The configuration file can be any name and does not have to reside in the same directory as the agent.
 
-The only mode that does not require a configuration file is [Data Streaming](https://github.com/plixer/ipfixify/wiki/Data-Streaming).
+[Data Streaming](https://github.com/plixer/ipfixify/wiki/Data-Streaming) and [Honeynet Logging](https://github.com/plixer/ipfixify/wiki/Honeynet-Logging) do not require a configuration file.
 
 ### Configuration File Format
 
