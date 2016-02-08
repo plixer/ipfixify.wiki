@@ -24,6 +24,7 @@ The following option template is exported by IPFIXify in this mode:
 This mode has been designed to work with <a href="https://github.com/provos/honeyd/tree/master/honeyd" targt="_blank">Honeyd Version 1.5c</a>. Please refer to the documentation to set up and implement Honeyd.
 
 IPFIXify will provide the following IPFIX Flow Data from Honeynet mode:
+
 - exporteripv4address(130)\<ipv4Address\>
 - originalexporteripv4address(403)\<ipv4Address\>
 - sourcetransportport(7)\<unsigned16\>
@@ -38,7 +39,7 @@ IPFIXify will provide the following IPFIX Flow Data from Honeynet mode:
 - octetdeltacount(1)\<unsigned64\>
 - octetdeltacount_rev(29305/1)\<unsigned64\>
 
-gfgf
+Additionally, any alarms generated will be sent to the specified syslog server.
 
 ### Examples
 
