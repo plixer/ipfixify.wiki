@@ -4,7 +4,7 @@ IPFIXify has different modes depending on what kind of information it needs to i
 * To-Do [Honeynet Logging](https://github.com/plixer/ipfixify/wiki/Honeynet-Logging)
 * [Syslog Receiver](https://github.com/plixer/ipfixify/wiki/Syslog-Receiver)
 * To-Do [System Metrics](https://github.com/plixer/ipfixify/wiki/System-Metrics)
-* To-Do [Tail Mode (tracking text files)](https://github.com/plixer/ipfixify/wiki/Tail-Mode)
+* [Tail Mode (tracking text files)](https://github.com/plixer/ipfixify/wiki/Tail-Mode)
 
 These modes are controlled using [command line options](https://github.com/plixer/ipfixify/wiki/Command-Line-Options).
 
