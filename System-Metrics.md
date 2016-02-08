@@ -67,23 +67,23 @@ The following option templates are exported by IPFIXify in this mode:
 
 IPFIXify will maintain several internal caches to accommodate the desired data to collect. Additionally, through the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) tuning can be performed to collect from more than one system at a time.
 
-Depending on requirements, the agent can be deployed on each workstation or deployed once and collected remotely. The caveat is remotely gathering data can only be done from systems of the same platform where IPFIXify is deployed (i.e. a Windows IPFIXify.exe agent can collect only from Windows members).
+Depending on requirements, the agent can be deployed on each workstation or deployed one a server and collect from members remotely. The caveat is remotely gathering data can only be done from systems of the same platform where IPFIXify is deployed (i.e. a Windows Agent can only collect from Windows Members, and a Linux Agent can only collect from Linux Members).
 
-When remotely connecting from a workstation, the credentials used must be able to access the desired data. Therefore, credentials must first be applied to the ipfixify.cfg file by executing the following:
+When remotely connecting from a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
 
 `ipfixify.exe --credentials=path/ipfixify.cfg`
 
-Then, the `permtest` option can be used to verify permissions and credentials are in order to collect metrics according to the ipfixify.cfg file.
+Next, the `permtest` option can verify permissions and credentials are in order to collect metrics according to the ipfixify.cfg file.
 
 `ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --permtest ip.addr.to.test`
 
-The permtest command line may have additional requirements. See output for details.
+_NOTE: The permtest command line may have additional requirements. See output for details._
 
-Once permissions have been verified, IPFIXify can be executed for normal system metrics operations.
+Once permissions have been verified, IPFIXify is ready for normal system metrics operations.
 
 `ipfixify.exe --sysmetrics --config=path/ipfixify.cfg`
 
-Flows are then added to the internal flow cache of IPFIXify in which is sent out as IPFIX datagrams when the cache is expired. The IPFIX Collector utilizes the above Data Template and extracts each Flow from the IPFIX datagram.
+Flows are then added to the internal flow caches of IPFIXify. The IPFIX datagrams are sent when the cache is expired. The IPFIX Collector utilizes the Data Templates sent and extracts each Flow from the IPFIX datagram accordingly.
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a service/daemon.
 
