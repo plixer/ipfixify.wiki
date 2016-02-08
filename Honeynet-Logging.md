@@ -2,11 +2,7 @@ Honeynet Logging mode tracks changes as they are appended to the honeynet log fi
 
 ### ipfixify.cfg Requirements
 
-The minimum options required for Honeynet Mode are:
-
-tbd
-
-For more information on ipfixify.cfg, [click here](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg).
+This mode does not require a ipfixify.cfg.
 
 ### Option Templates
 
@@ -34,13 +30,13 @@ sasa
 
 Executing a compiled binary of IPFIXify:
 
-`./ipfixify.exe --file /var/log/httpd/access.log --config=path/ipfixify.cfg`
+`./ipfixify.exe --honeynet 192.168.2.28:2002 --sendto 192.168.2.28:514 --file /home/honeynet/connect.log`
 
 Executing a uncompiled binary of IPFIXify:
 
-`perl ipfixify.pl --file /var/log/httpd/access.log --config=path/ipfixify.cfg`
+`perl ipfixify.pl --honeynet 192.168.2.28:2002 --sendto 192.168.2.28:514 --file /home/honeynet/connect.log`
 
-The above examples are watching the log file `/var/log/httpd/access.log` for new entries. As IPFIXify detects new data appended to the file, it converts it to IPFIX and sends it to the IPFIX Collectors specified in the ipfixify.cfg file.
+The above example will send honeynet related flow data to the IPFIX Collector 192.168.2.28 on UDP Port 2002 and syslog alerts to 192.168.2.28 UDP Port 514. As IPFIXify detects new data appended to the connect.log, it converts it to IPFIX and sends it to the IPFIX Collector.
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a service/daemon.
 
