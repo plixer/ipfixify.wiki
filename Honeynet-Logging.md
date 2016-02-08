@@ -24,6 +24,19 @@ The following option template is exported by IPFIXify in this mode:
 sasa
 
 
+								exporteripv4address(130)<ipv4Address>{xform:a2b_na}
+								originalexporteripv4address(403)<ipv4Address>{xform:a2b_na}
+								sourcetransportport(7)<unsigned16>
+								connectionstate(13745/5340)<unsigned8>
+								sourceipv4address(8)<ipv4Address>{xform:a2b}
+								destinationtransportport(11)<unsigned16>
+								ipfixifymessage(13745/3005)<string>
+								protocolidentifier(4)<unsigned8>
+								destinationipv4address(12)<ipv4Address>{xform:a2b}
+								tcpcontrolbits(6)<unsigned8>
+								flowstartmilliseconds(152)<unsigned64>
+								octetdeltacount(1)<unsigned64>
+								octetdeltacount_rev(29305/1)<unsigned64>',
 ### Examples
 
 ###### Command Line
