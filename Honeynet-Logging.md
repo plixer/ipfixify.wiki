@@ -21,22 +21,25 @@ The following option template is exported by IPFIXify in this mode:
 
 ### Setting Up Honeynet mode
 
-sasa
+This mode has been designed to work with <a href="https://github.com/provos/honeyd/tree/master/honeyd" targt="_blank">Honeyd Version 1.5c</a>. Please refer to the documentation to set up and implement Honeyd.
 
+IPFIXify will provide the following IPFIX Flow Data from Honeynet mode:
+- exporteripv4address(130)\<ipv4Address\>
+- originalexporteripv4address(403)\<ipv4Address\>
+- sourcetransportport(7)\<unsigned16\>
+- connectionstate(13745/5340)\<unsigned8\>
+- sourceipv4address(8)\<ipv4Address\>
+- destinationtransportport(11)\<unsigned16\>
+- ipfixifymessage(13745/3005)\<string\>
+- protocolidentifier(4)\<unsigned8\>
+- destinationipv4address(12)\<ipv4Address\>
+- tcpcontrolbits(6)\<unsigned8\>
+- flowstartmilliseconds(152)\<unsigned64\>
+- octetdeltacount(1)\<unsigned64\>
+- octetdeltacount_rev(29305/1)\<unsigned64\>
 
-								exporteripv4address(130)<ipv4Address>{xform:a2b_na}
-								originalexporteripv4address(403)<ipv4Address>{xform:a2b_na}
-								sourcetransportport(7)<unsigned16>
-								connectionstate(13745/5340)<unsigned8>
-								sourceipv4address(8)<ipv4Address>{xform:a2b}
-								destinationtransportport(11)<unsigned16>
-								ipfixifymessage(13745/3005)<string>
-								protocolidentifier(4)<unsigned8>
-								destinationipv4address(12)<ipv4Address>{xform:a2b}
-								tcpcontrolbits(6)<unsigned8>
-								flowstartmilliseconds(152)<unsigned64>
-								octetdeltacount(1)<unsigned64>
-								octetdeltacount_rev(29305/1)<unsigned64>',
+gfgf
+
 ### Examples
 
 ###### Command Line
@@ -55,4 +58,4 @@ The options `--verbose` and `--debug` can be used to monitor live data as it is 
 
 ###### Example Configuration
 
-Reference examples/HoneyNet/ for a step by step instructions on how to run IPFIXify in Honeynet Mode.
+Reference examples/Honeynet/ for a step by step instructions on how to run IPFIXify in Honeynet Mode.
