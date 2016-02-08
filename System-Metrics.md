@@ -4,26 +4,24 @@ Currently, the following data is configurable to collect in System Metrics Mode:
 
 Metric | Windows | Linux | Notes
 ------ | ------- | ----- | -----
-Microsoft EventLogs | x | - | System, Application, and Security Logs
-System Vitals | x | x | CPU Utilization, Free Physical Memory, Free Virtual Memory, Running Processes count
-Storage | x | x | Partitions and available storage
 Collections | x  | x | Track how long it takes to collect statistics from specified machines
-Processes Running | x | x | Process IDs, sha256 hashes (local machine only), process names, command lines, and CPU per process, physical and virtual memory per process
-Netstat | x | x | Netstat details including process ID to correlate back to process details
-User Identity | x | - | Using Microsoft Eventlog data, associate a user's IP and MAC addresses back to login names
 Interface Statistics | x | x | collect interface statistics such as packets and bytes, names, instances, and port speed
+Microsoft EventLogs | x | - | System, Application, and Security Logs
+Netstat | x | x | Netstat details including process ID to correlate back to process details
+Processes Running | x | x | Process IDs, sha256 hashes (local machine only), process names, command lines, and CPU per process, physical and virtual memory per process
+Storage | x | x | Partitions and available storage
+System Vitals | x | x | CPU Utilization, Free Physical Memory, Free Virtual Memory, Running Processes count
+User Identity | x | - | Using Microsoft Eventlog data, associate a user's IP and MAC addresses back to login names
 
 ### ipfixify.cfg Requirements
 
-The minimum options required for Syslog Receiver Mode are:
+The minimum options required for System Metrics Mode are:
 
 * collector
 * credentials
 * member
 
-In System Metrics mode, users can enable or disable the types of data to collect.
-
-For more information on ipfixify.cfg, [click here](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg).
+In System Metrics mode, users can enable or disable the types of data to collect with various options in the ipfixify.cfg file. For more information on ipfixify.cfg, [click here](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg).
 
 ### Option Templates
 
@@ -39,51 +37,56 @@ The following option templates are exported by IPFIXify in this mode:
   - informationelementrangeend(343)\<unsigned64\>
   - informationelementsemantics(344)\<unsigned8\>
   - informationelementunits(345)\<unsigned16\>
-* *RFC 3164 (Facility)*
-  - syslogfacility(13745/5024)\<unsigned32\>{scope}
-  - syslogfacilityname(13745/5028)\<string\>{scope}
-* *RFC 3164 (Severity)*
-  - syslogseverity(13745/5023)\<unsigned32\>{scope}
-  - syslogseverityname(13745/5027)\<string\>{scope}
+* *Login States*
+  - ipfixifyloginstate(13745/3023)\<unsigned8\>{scope}
+  - ipfixifyloginstatename(13745/3026)\<string\>
+* *Login Types*
+  - ipfixifylogintype(13745/3024)\<unsigned8\>{scope}
+  - ipfixifylogintypename(13745/3027)\<string\>
+* *Netstat States*
+  - ipfixifynetstatstate(13745/3022)\<unsigned8\>{scope}
+  - ipfixifynetstatstatename(13745/3028)\<string\>
+* *Endpoint Interfaces*
+  - ipfixifymachineID(13745/3030)\<string\>{scope}
+  - ingressinterface(10)\<unsigned32\>
+  - interfacename(82)\<string\>{scope}
+  - ipfixifyifspeed(13745/3029)\<unsigned64\>
+* *Endpoint Identity*
+  - exporteripv4address(130)\<ipv4Address\>
+  - originalexporteripv4address(403)\<ipv4Address\>
+  - ipfixifymachineID(13745/3030)\<string\>{scope}
+  - ipfixifymachinename(13745/3002)\<string\>
+  - ipfixifyosname(13745/3031)\<string\>
+  - ipfixifyosversion(13745/3032)\<string\>
+  - ipfixifysystemmanufacturer(13745/3033)\<string\>
+  - ipfixifysystemtype(13745/3034)\<string\>
+  - ipfixifylatitude(13745/3035)\<string\>
+  - ipfixifylongitude(13745/3036)\<string\>
 
-### Converting Syslog to IPFIX
+### General Operations
 
-When a syslog is received, the raw message is passed to the IPFIXify parser.
+IPFIXify will maintain several internal caches to accommodate the desired data to collect. Additionally, through the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) tuning can be performed to collect from more than one system at a time.
 
-```
-Feb  5 13:46:50 10.1.1.251 id=firewall sn=0017C5E023B8 time="2016-02-05 13:47:11" fw=64.140.243.133 pri=5 c=0 m=1197 msg="Nat Mapping" sess=None n=61425206 src=10.1.9.1:60777:X0 dst=192.168.192.60:53:X1:somewhere.over.rainbow note="Source: 10.1.87.13, 38586, Destination: 192.168.192.60, 53, Protocol: 17"
-```
+Depending on requirements, the agent can be deployed on each workstation or deployed once and collected remotely. The caveat is remotely gathering data can only be done from systems of the same platform where IPFIXify is deployed (i.e. a Windows IPFIXify.exe agent can collect only from Windows members).
 
-The parser then breaks each syslog up into flows using these IPFIX Elements:
+When remotely connecting from a workstation, the credentials used must be able to access the desired data. Therefore, credentials must first be applied to the ipfixify.cfg file by executing the following:
 
-- syslogmessage(13745/5020)\<unsigned32\>
-- syslogrcvtime(13745/5021)\<unsigned32\>
-- syslogpriority(13745/5022)\<unsigned16\>
-- sourceipv4address(8)\<ipv4address\>
-- syslogseverity(13745/5023)\<unsigned16\>
-- syslogfacility(13745/5024)\<unsigned16\>
-- syslogprocessname(13745/5025)\<unsigned32\>
-- syslogprocessid(13745/5026)\<unsigned16\>
-- ipfixifymessagecount(13745/5223)\<unsigned64\>
+`ipfixify.exe --credentials=path/ipfixify.cfg`
+
+Then, the `permtest` option can be used to verify permissions and credentials are in order to collect metrics according to the ipfixify.cfg file.
+
+`ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --permtest ip.addr.to.test`
+
+The permtest command line may have additional requirements. See output for details.
+
+Once permissions have been verified, IPFIXify can be executed for normal system metrics operations.
+
+`ipfixify.exe --sysmetrics --config=path/ipfixify.cfg`
 
 Flows are then added to the internal flow cache of IPFIXify in which is sent out as IPFIX datagrams when the cache is expired. The IPFIX Collector utilizes the above Data Template and extracts each Flow from the IPFIX datagram.
-
-### Examples
-
-###### Command Line
-
-Executing a compiled binary of IPFIXify:
-
-`ipfixify.exe --config=path/ipfixify.cfg --syslog 10.1.5.36:514`
-   
-Executing a uncompiled binary of IPFIXify:
-
-`perl ipfixify.pl --config=path/ipfixify.cfg --syslog 10.1.5.36:514`
-
-In these examples, 10.1.5.36 represents the system where IPFIXify resides. 514 is the UDP port where IPFIXify will listen for incoming syslogs.
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a service/daemon.
 
 ###### Example configuration
 
-Reference examples/Syslogs/ for a step by step instructions on how to run IPFIXify in Syslog Receiver Mode.
+Reference examples/SysMetrics/ for a step by step instructions on how to run IPFIXify in System Metrics Mode.
