@@ -21,7 +21,7 @@ The following option template is exported by IPFIXify in this mode:
 
 ### Setting Up Honeynet mode
 
-This mode has been designed to work with <a href="https://github.com/provos/honeyd/tree/master/honeyd" targt="_blank">Honeyd Version 1.5c</a>. Please refer to the documentation to set up and implement Honeyd.
+This mode has been designed to work with <a href="https://github.com/provos/honeyd/tree/master/honeyd" target="_blank">Honeyd Version 1.5c</a>. Please refer to the documentation to set up and implement Honeyd.
 
 IPFIXify will provide the following IPFIX Flow Data from Honeynet mode:
 
