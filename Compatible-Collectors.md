@@ -6,4 +6,4 @@ This list will be updated as additional IPFIX Collectors are tested for compatib
 
 #### Compatible Collectors
 
-* <a href="https://www.plixer.com/Scrutinizer-Netflow-Sflow/scrutinizer.html" target="_blank">Scrutinizer</a> by <a href="https://www.plixer.com" target="_blank">Plixer International, Inc.</a> - Screenshots
+* <a href="https://www.plixer.com/Scrutinizer-Netflow-Sflow/scrutinizer.html" target="_blank">Scrutinizer</a> by <a href="https://www.plixer.com" target="_blank">Plixer International, Inc.</a> - [Screenshots](https://github.com/plixer/ipfixify/wiki/screenshots-plixer-scrutinizer)
