@@ -69,15 +69,48 @@ IPFIXify will maintain several internal caches to accommodate the desired data t
 
 Depending on requirements, the agent can be deployed on each workstation or deployed one a server and collect from members remotely. The caveat is remotely gathering data can only be done from systems of the same platform where IPFIXify is deployed (i.e. a Windows Agent can only collect from Windows Members, and a Linux Agent can only collect from Linux Members).
 
-When remotely connecting from a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
+When locally collecting data or remotely connecting to a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
 
 `ipfixify.exe --credentials=path/ipfixify.cfg`
 
-Next, the `permtest` option can verify permissions and credentials are in order to collect metrics according to the ipfixify.cfg file.
+##### Permissions
+
+IPFIXify will collect different statistics from different areas of the endpoint's operating system. Therefore, the user account used must be provisioned with the proper OS permissions.
+
+The following lists are minimum permissions requirements to collect data from an endpoint:
+
+###### Microsoft Windows
+
+* Domain User (or User)
+* full file system control of the directory IPFIXify will reside
+* Read only to WMI Statistics
+* user in the "BUILTIN\Event Log Readers" group policy (for EventLog or user identity collection)
+
+###### Linux
+
+* Remote access via SSH
+* read access to the following directories
+  * /etc
+  * /proc
+  * /sys/class/net
+  * /sys/devices
+* execute privileges the following commands
+  * /bin/cat
+  * /bin/df
+  * /bin/grep
+  * /bin/hostname
+  * /bin/ls
+  * _/bin/netstat_
+  * _/bin/ps_
+  * /bin/uname
+  * /sbin/ip
+  * /usr/bin/free
+
+_NOTE: netstat and ps require sudo or root equivalent permissions to see all details_
+
+The `permtest` command verifies permissions and credentials specified in the ipfixify.cfg. The following command line example demonstrates how to test permissions:
 
 `ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --permtest ip.addr.to.test`
-
-_NOTE: The permtest command line may have additional requirements. See output for details._
 
 Once permissions have been verified, IPFIXify is ready for normal system metrics operations.
 
