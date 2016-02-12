@@ -16,15 +16,26 @@ Plixer's customers use Scrutinizer to monitor multiple networks spanning every c
 
 ![A list of Available IPFIXify Reports in Scrutinizer](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/ipfixify-reports.png)
 
-###### A list of Available IPFIXify Reports in Scrutinizer
+###### Top Storage Available per Endpoint/Drive
 
 ![Top Storage Available per Endpoint/Drive](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/top-storage-available.png)
 
+###### Verifying Process Hashes
 
+![Verifying Process Hashes](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/checking-process-hashes.png)
 
+###### Operating Systems and Versions
 
-screenshots/scrutinizer/eventlogs-by-eventid.png
-        new file:   screenshots/scrutinizer/checking-process-hashes.png
-        new file:   screenshots/scrutinizer/memory-per-process.png
-        new file:   screenshots/scrutinizer/top-os-versions.png
-        new file:   
+![Operating Systems and Versions](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/top-os-versions.png)
+
+###### Memory per Process
+
+![Memory per process](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/memory-per-process.png)
+
+###### Top OS Version
+
+![Memory per process](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/top-os-versions.png)
+
+###### Microsoft EventLogs by Event ID
+
+![Microsoft EventLogs by Event ID](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/eventlogs-by-eventid.png)
