@@ -8,6 +8,10 @@ Plixer takes a multi-layered approach to detecting unwanted network behaviors by
 
 Plixer's customers use Scrutinizer to monitor multiple networks spanning every continent. The graphical dashboards provide real-time visibility into current traffic behavior anywhere on the grid.
 
+***
+
+![Scrutinizer](https://www.plixer.com/images/landingpages/final-scrutinizer-small.png)
+
 <a href="https://www.plixer.com/solutions-overview.html" target="_blank">I want to learn More about Scrutinizer</a>
 
 ### Screenshots
