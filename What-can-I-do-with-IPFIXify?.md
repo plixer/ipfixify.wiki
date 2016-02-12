@@ -1,7 +1,7 @@
 IPFIXify has different modes depending on what kind of information it needs to interpret. The following modes are part of the current agent:
 
 * [Data Streaming](https://github.com/plixer/ipfixify/wiki/Data-Streaming)
-* To-Do [Honeynet Logging](https://github.com/plixer/ipfixify/wiki/Honeynet-Logging)
+* [Honeynet Logging](https://github.com/plixer/ipfixify/wiki/Honeynet-Logging)
 * [Syslog Receiver](https://github.com/plixer/ipfixify/wiki/Syslog-Receiver)
 * [System Metrics](https://github.com/plixer/ipfixify/wiki/System-Metrics)
 * [Tail Mode (tracking text files)](https://github.com/plixer/ipfixify/wiki/Tail-Mode)
