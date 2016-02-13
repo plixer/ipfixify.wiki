@@ -28,6 +28,8 @@ Plixer's customers use Scrutinizer to monitor multiple networks spanning every c
 
 ![Verifying Process Hashes](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/checking-process-hashes.png)
 
+![Potentially bad Process Hashes](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/finding-suspicious-hash.png)
+
 ###### Operating Systems and Versions
 
 ![Operating Systems and Versions](https://github.com/plixer/ipfixify/blob/master/screenshots/scrutinizer/top-os-versions.png)
