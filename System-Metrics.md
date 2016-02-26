@@ -73,6 +73,16 @@ When locally collecting data or remotely connecting to a workstation, the creden
 
 `ipfixify.exe --credentials=path/ipfixify.cfg`
 
+##### Collecting User Identity Events
+
+Microsoft Windows' Auditing Engine can log both logon and logoff user events. IPFIXify interprets these events and exports flows that correlate user activity to IP address.
+
+To enable this functionality, users can modify the default domain policy on the domain controller and enable the `Audit Logoff` and `Audit Logon` policies in the Group Policy Management Editor.
+
+The Audit Policies can be found in `Computer Configuration > Policies > Windows Settings > Security Settings > Advanced Audit Policy Configuration > Audit Policies > Logon/Logout`
+
+The advanced audit policies require that another group policy override setting is enabled under `Computer Configuration > Policies > Windows Settings > Local Policies > Security Options > Audit: Force audit policy subcategory settings > Define this policy setting and set to Enable`.
+
 ##### Permissions
 
 IPFIXify will collect different statistics from different areas of the endpoint's operating system. Therefore, the user account used must be provisioned with the proper OS permissions.
@@ -85,6 +95,10 @@ The following lists are minimum permissions requirements to collect data from an
 * full file system control of the directory IPFIXify will reside
 * Read only to WMI Statistics
 * user in the "BUILTIN\Event Log Readers" group policy (for EventLog or user identity collection)
+
+If the user wishes to remotely collect netstat details, then <a href="https://technet.microsoft.com/en-us/sysinternals/psexec.aspx" target="_blank">PsExec.exe</a> is required. Be sure the execute it manually to review and accept or decline the end user license agreement.
+
+netstat details collected locally to the IPFIXify.exe agent do not require PsExec.exe
 
 ###### Linux
 
@@ -118,7 +132,7 @@ Once permissions have been verified, IPFIXify is ready for normal system metrics
 
 Flows are then added to the internal flow caches of IPFIXify. The IPFIX datagrams are sent when the cache is expired. The IPFIX Collector utilizes the Data Templates sent and extracts each Flow from the IPFIX datagram accordingly.
 
-The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a service/daemon.
+The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a [service/daemon](https://github.com/plixer/ipfixify/wiki/Command-Line-Options).
 
 ###### Example configuration
 
