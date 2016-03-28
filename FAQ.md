@@ -2,4 +2,8 @@ This page contains a list of questions commonly asked by customers to the Plixer
 
 ###### Does IPFIXify bind to a specific network interface?
 
-It depends on the mode. IPFIXify relies on the operating system to contact the requested member in [System Metrics ](https://github.com/plixer/ipfixify/wiki/System-Metrics) mode. When acting as a receiver (e.g. in [data streaming mode](https://github.com/plixer/ipfixify/wiki/Data-Streaming) or [syslog receiver mode](https://github.com/plixer/ipfixify/wiki/Syslog-Receiver)), it binds to the IP address specified in the command line options.
+* It depends on the mode. IPFIXify relies on the operating system to contact the requested member in [System Metrics](https://github.com/plixer/ipfixify/wiki/System-Metrics) mode. When acting as a receiver (e.g. in [data streaming mode](https://github.com/plixer/ipfixify/wiki/Data-Streaming) or [syslog receiver mode](https://github.com/plixer/ipfixify/wiki/Syslog-Receiver)), it binds to the IP address specified in the command line options.
+
+###### On Windows, I am getting a popup saying "msvcr110.dll is missing"
+
+* IPFIXify on Microsoft Windows requires the Visual Studio 2012 Redistributables. They can be downloaded directly from Microsoft's website [here](http://www.microsoft.com/en-us/download/details.aspx?id=30679#).
