@@ -93,7 +93,7 @@ The following lists are minimum permissions requirements to collect data from an
 
 * Domain User (or User)
 * full file system control of the directory IPFIXify will reside
-* Read only to WMI Statistics
+* Read only to WMI Statistics (Note: only required if collecting statistics, not required for usernameonly mode)
 * user in the "BUILTIN\Event Log Readers" group policy (for EventLog or user identity collection)
 
 If the user wishes to remotely collect netstat details, then <a href="https://technet.microsoft.com/en-us/sysinternals/psexec.aspx" target="_blank">PsExec.exe</a> is required. Be sure the execute it manually to review and accept or decline the end user license agreement.
