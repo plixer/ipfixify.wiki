@@ -134,6 +134,12 @@ Flows are then added to the internal flow caches of IPFIXify. The IPFIX datagram
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a [service/daemon](https://github.com/plixer/ipfixify/wiki/Command-Line-Options).
 
-###### Example configuration
+##### Use a specific interface
+
+Users may want to send requests for data out a specific interface. By default, IPFIXify picks an interface to use. To override this function, pass the `--sourceip IP_OF_INTERFACE_TO_USE` on the command line with the other specified options.
+
+`ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --sourceip=10.1.2.5`
+
+### Example configuration
 
 Reference examples/SysMetrics/ for a step by step instructions on how to run IPFIXify in System Metrics Mode.
