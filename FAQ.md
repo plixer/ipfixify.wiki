@@ -9,3 +9,7 @@ This page contains a list of questions commonly asked by customers to the Plixer
 ###### On Windows, I am getting a popup saying "msvcr110.dll is missing"
 
 * IPFIXify on Microsoft Windows requires the Visual Studio 2012 Redistributables. They can be downloaded directly from Microsoft's website [here](http://www.microsoft.com/en-us/download/details.aspx?id=30679#).
+
+###### When gathering user identity data with SysMetrics Mode, I'm getting a Windows Error
+
+* Errors such as Error 5 indicate permissions issues with the current user specified in the [credentials parameter](https://github.com/plixer/ipfixify/wiki/System-Metrics). For a complete list of Microsoft Windows Errors, visit Microsoft's website [here](https://msdn.microsoft.com/en-us/library/windows/desktop/ms681382(v=vs.85).aspx).
