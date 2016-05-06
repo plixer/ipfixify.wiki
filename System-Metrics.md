@@ -122,6 +122,8 @@ netstat details collected locally to the IPFIXify.exe agent do not require PsExe
 
 _NOTE: netstat and ps require sudo or root equivalent permissions to see all details_
 
+##### Testing Permissions
+
 The `permtest` command verifies permissions and credentials specified in the ipfixify.cfg. The following command line example demonstrates how to test permissions:
 
 `ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --permtest ip.addr.to.test`
@@ -139,6 +141,41 @@ The options `--verbose` and `--debug` can be used to monitor live data as it is 
 Users may want to send requests for data out a specific interface. By default, IPFIXify picks an interface to use. To override this function, pass the `--sourceip IP_OF_INTERFACE_TO_USE` on the command line with the other specified options.
 
 `ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --sourceip=10.1.2.5`
+
+### Collecting User Identity Only
+
+A common usage for IPFIXify is to collect user identity. When operating in this mode, IPFIXify will collect events and determine user name, IP address, and/or MAC address associations. Other data such as system vitals, event logs, netstat, and per process data are disabled.
+
+To enable user identity only mode, first complete the steps as [outlined above](#collecting-user-identity-events) to verify IPFIXify can properly communicate to the servers with user events.
+
+Then, modify the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) configuration file and turn off all options except `usernameOnly`. For example:
+
+```
+[options]
+collector=10.1.4.66:2005
+credentials=
+testinterval=60
+pingtimeout=2
+pollthreads=3
+;vitals=yes
+;storageAvailability=yes
+;eventlogs=yes
+usernamesOnly=yes
+pollTimeOut=600
+;processLists=yes
+;processListsCPU=yes
+;netstatDetails=yes
+;ifStatistics=yes
+member=192.168.5.1
+member=192.168.70.2
+member=192.168.250.223
+```
+
+When locally or remotely connecting to a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
+
+`ipfixify.exe --credentials=path/ipfixify.cfg`
+
+The permtest can be used to verify permissions. Once confirmed, IPFIXify can run in normal operations as a command line utility or a service/daemon. Instructions to complete these tasks are [outlined above](#testing-permissions).
 
 ### Example configuration
 
