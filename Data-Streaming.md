@@ -76,11 +76,11 @@ $syslog->send($message);
 
 Executing a compiled binary of IPFIXify:
 
-`./ipfixify.exe --stream <IPFIXIFY_IP>:<LISTEN_PORT> --sentTo <IPFIX_COLLECTOR>:<PORT>`
+`./ipfixify.exe --stream <IPFIXIFY_IP>:<LISTEN_PORT> --sendTo <IPFIX_COLLECTOR>:<PORT>`
 
 Executing a uncompiled binary of IPFIXify:
 
-`perl ipfixify.pl --stream <IPFIXIFY_IP>:<LISTEN_PORT> --sentTo <IPFIX_COLLECTOR>:<PORT>`
+`perl ipfixify.pl --stream <IPFIXIFY_IP>:<LISTEN_PORT> --sendTo <IPFIX_COLLECTOR>:<PORT>`
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a service/daemon.
 
