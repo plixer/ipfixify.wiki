@@ -136,6 +136,46 @@ Flows are then added to the internal flow caches of IPFIXify. The IPFIX datagram
 
 The options `--verbose` and `--debug` can be used to monitor live data as it is received. These options should not be used when deploying IPFIXify as a [service/daemon](https://github.com/plixer/ipfixify/wiki/Command-Line-Options).
 
+##### Profiling all Members
+
+Depending on where members are physically located, latency could prolong the total poll time and IPFIXify may terminate polling if it exceeds the pollTimeOut.
+
+Users can run the profiling tool using the `--profile` flag to test each member and provide statistical feedback.
+
+`./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg [--psexec path\to\psexec.exe]`
+
+--psexec is optional and only require if netstat data is being collected.
+
+```
+./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg --psexec d:\scrutinizer\ipfixify\PsExec.exe
+
+IPFIXify (TM) v16.5.10
+[Tue May 10 15:19:34 2016]
+Copyright (C) 2012 - 2016 Plixer International, Inc. MIT License
+Visit https://github.com/plixer/ipfixify for wiki and source
+Business Aware, Network Secure (TM)
+Need an IPFIX Collector? Download Scrutinizer at http://www.plixer.com
+
++ profiling 10.1.5.1 ... Done!
++ profiling 10.1.70.1 ... Done!
++ profiling 10.1.70.2 ... Done!
++ profiling 10.9.9.99 ... Done!
++ profiling 10.1.250.223 ... Done!
+
+Member          Status  Err #  1st Rec     Events    /Sec    Time
+-----------------------------------------------------------------------------
+10.1.5.1        OK      0      385013867   250       54.09   04s
+10.1.250.223    OK      0      72692642    2         5.25    00s
+10.1.70.2       OK      0      27230641    1         2.33    00s
+10.1.70.1       No Data 0      -           -         -       00s
+10.9.9.99       No Data 0      -           -         -       00s
+-----------------------------------------------------------------------------
+
+Error Legend: $VAR1 = [];
+```
+
+Errors and recommendations for configuration optimizations are provided in the Error Legend.
+
 ##### Use a specific interface
 
 Users may want to send requests for data out a specific interface. By default, IPFIXify picks an interface to use. To override this function, pass the `--sourceip IP_OF_INTERFACE_TO_USE` on the command line with the other specified options.
