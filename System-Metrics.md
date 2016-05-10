@@ -147,7 +147,8 @@ Users can run the profiling tool using the `--profile` flag to test each member 
 --psexec is optional and only require if netstat data is being collected.
 
 ```
-./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg --psexec d:\scrutinizer\ipfixify\PsExec.exe
+./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg \
+     --psexec d:\scrutinizer\ipfixify\PsExec.exe
 
 IPFIXify (TM) v16.5.10
 [Tue May 10 15:19:34 2016]
