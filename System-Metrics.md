@@ -122,6 +122,51 @@ netstat details collected locally to the IPFIXify.exe agent do not require PsExe
 
 _NOTE: netstat and ps require sudo or root equivalent permissions to see all details_
 
+##### Use a specific interface
+
+Users may want to send requests for data out a specific interface. By default, IPFIXify picks an interface to use. To override this function, pass the `--sourceip IP_OF_INTERFACE_TO_USE` on the command line with the other specified options.
+
+`ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --sourceip=10.1.2.5`
+
+### Collecting User Identity Only
+
+A common usage for IPFIXify is to collect user identity. When operating in this mode, IPFIXify will collect events and determine user name, IP address, and/or MAC address associations. Other data such as system vitals, event logs, netstat, and per process data are disabled.
+
+To enable user identity only mode, first complete the steps as [outlined above](#collecting-user-identity-events) to verify IPFIXify can properly communicate to the servers with user events.
+
+Then, modify the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) configuration file and turn off all options except `usernameOnly`. For example:
+
+```
+[options]
+collector=10.1.4.66:2005
+credentials=
+testinterval=60
+pingtimeout=2
+pollthreads=3
+;vitals=yes
+;storageAvailability=yes
+;eventlogs=yes
+usernamesOnly=yes
+pollTimeOut=600
+;processLists=yes
+;processListsCPU=yes
+;netstatDetails=yes
+;ifStatistics=yes
+member=192.168.5.1
+member=192.168.70.2
+member=192.168.250.223
+```
+
+When locally or remotely connecting to a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
+
+`ipfixify.exe --credentials=path/ipfixify.cfg`
+
+The permtest can be used to verify permissions. Once confirmed, IPFIXify can run in normal operations as a command line utility or a service/daemon. Instructions to complete these tasks are [outlined above](#testing-permissions).
+
+### Troubleshooting
+
+There are some built in utilities to IPFIXify to troubleshoot common issues such as permissions and slowness.
+
 ##### Testing Permissions
 
 The `permtest` command verifies permissions and credentials specified in the ipfixify.cfg. The following command line example demonstrates how to test permissions:
@@ -177,46 +222,53 @@ Error Legend: $VAR1 = [];
 
 Errors and recommendations for configuration optimizations are provided in the Error Legend.
 
-##### Use a specific interface
+##### EventLog Record Sampling
 
-Users may want to send requests for data out a specific interface. By default, IPFIXify picks an interface to use. To override this function, pass the `--sourceip IP_OF_INTERFACE_TO_USE` on the command line with the other specified options.
+Sampling is used to show the structure of a Microsoft Eventlog that IPFIXify will use to parse user identity details. This view allows developers to compare the output to what IPFIXify is referencing for user data as outlined in parse.pm.
 
-`ipfixify.exe --sysmetrics --config=path/ipfixify.cfg --sourceip=10.1.2.5`
+The command line options are as follows:
 
-### Collecting User Identity Only
+`ipfixify.exe --sysmetrics --config PATH/TO/IPFIXIFY.CFG --sample IP_OF_MEMBER [--record RECORDNUMBER]`
 
-A common usage for IPFIXify is to collect user identity. When operating in this mode, IPFIXify will collect events and determine user name, IP address, and/or MAC address associations. Other data such as system vitals, event logs, netstat, and per process data are disabled.
-
-To enable user identity only mode, first complete the steps as [outlined above](#collecting-user-identity-events) to verify IPFIXify can properly communicate to the servers with user events.
-
-Then, modify the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) configuration file and turn off all options except `usernameOnly`. For example:
+If `--record` is omitted, then the last SECURITY record number is used.
 
 ```
-[options]
-collector=10.1.4.66:2005
-credentials=
-testinterval=60
-pingtimeout=2
-pollthreads=3
-;vitals=yes
-;storageAvailability=yes
-;eventlogs=yes
-usernamesOnly=yes
-pollTimeOut=600
-;processLists=yes
-;processListsCPU=yes
-;netstatDetails=yes
-;ifStatistics=yes
-member=192.168.5.1
-member=192.168.70.2
-member=192.168.250.223
+./ipfixify.exe --sysmetrics --config .\ipfixify.cfg --sample 10.1.5.1
+
+IPFIXify (TM) v16.5.11
+[Wed May 11 13:23:03 2016]
+Copyright (C) 2012 - 2016 Plixer International, Inc. MIT License
+Visit https://github.com/plixer/ipfixify for wiki and source
+Business Aware, Network Secure (TM)
+Need an IPFIX Collector? Download Scrutinizer at http://www.plixer.com
+
+$VAR1 = {
+  'computer' => 'ABC.XYZ.local',
+  'event_id' => '4634',
+  'level' => '0',
+  'logname' => 'SECURITY',
+  'message' => 'An account was logged off.' 
+  'record_id' => '385213436',
+  'source' => 'Microsoft-Windows-Security-Auditing',
+  'task' => '12545',
+  'time_created' => '2016-05-11T17:26:37.681216500Z',
+  'user_meta' => [
+    '0 : 4634',
+    '1 : 1',
+    '2 : Security ID',
+    '3 : S-1-5-21-1756498717-1359095230-3804358263-6106',
+    '4 : Account Name',
+    '5 : ABCHDHSQW',
+    '6 : Account Domain',
+    '7 : XYZ',
+    '8 : Logon ID',
+    '9 : 0x19a2e7686',
+    '10 : Logon Type',
+    '11 : 3',
+    '12 : This event is generated when a logon session is destroyed.'
+  ]
+};
 ```
-
-When locally or remotely connecting to a workstation, the credentials used must be able to access the desired data. Credentials must first be applied to the ipfixify.cfg file by executing the following:
-
-`ipfixify.exe --credentials=path/ipfixify.cfg`
-
-The permtest can be used to verify permissions. Once confirmed, IPFIXify can run in normal operations as a command line utility or a service/daemon. Instructions to complete these tasks are [outlined above](#testing-permissions).
 
 ### Example configuration
 
