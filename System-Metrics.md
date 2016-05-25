@@ -187,9 +187,16 @@ Depending on where members are physically located, latency could prolong the tot
 
 Users can run the profiling tool using the `--profile` flag to test each member and provide statistical feedback.
 
-`./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg [--psexec path\to\psexec.exe]`
+```
+./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg \
+     [--psexec path\to\psexec.exe] [--last <records>] [--member <IP>]
+```
 
---psexec is optional and only require if netstat data is being collected.
+`--psexec` is optional and only required if netstat data is being collected.
+
+`--last` is optional and use to test the number of records specified (e.g. 500). If omitted, the default behavior is the number of records since the last completed poll in normal operations.
+
+`--member` is optional and useful when profiling a specified IP address. The default is to profile all members listed in the ipfixify.cfg file.
 
 ```
 ./ipfixify.exe --sysmetrics --profile --config ./ipfixify.cfg \
