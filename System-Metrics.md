@@ -13,6 +13,10 @@ Storage | x | x | Partitions and available storage
 System Vitals | x | x | CPU Utilization, Free Physical Memory, Free Virtual Memory, Running Processes count
 User Identity | x | - | Using Microsoft Eventlog data, associate a user's IP and MAC addresses back to login names
 
+### Software Prerequisites
+
+IPFIXify on Microsoft Windows requires the Visual Studio 2012 Redistributables. They can be downloaded directly from Microsoft's website [here](http://www.microsoft.com/en-us/download/details.aspx?id=30679#). If the software package is not installed, then a popup error will appear stating "msvcr110.dll is missing."
+
 ### ipfixify.cfg Requirements
 
 The minimum options required for System Metrics Mode are:
@@ -238,6 +242,8 @@ The command line options are as follows:
 `ipfixify.exe --sysmetrics --config PATH/TO/IPFIXIFY.CFG --sample IP_OF_MEMBER [--record RECORDNUMBER]`
 
 If `--record` is omitted, then the last SECURITY record number is used.
+
+`IP_OF_MEMBER` refers to the IP Address of the system that collects the eventlogs that IPFIXify will poll.
 
 ```
 ./ipfixify.exe --sysmetrics --config .\ipfixify.cfg --sample 10.1.5.1
