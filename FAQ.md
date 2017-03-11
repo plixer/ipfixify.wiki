@@ -16,8 +16,12 @@ This page contains a list of questions commonly asked by customers to the Plixer
 
 ###### How do I collect only user identity flows in SysMetrics Mode?
 
-> the process to enable user identity only mode can be found [here](https://github.com/plixer/ipfixify/wiki/System-Metrics#collecting-user-identity-only).
+> The process to enable user identity only mode can be found [here](https://github.com/plixer/ipfixify/wiki/System-Metrics#collecting-user-identity-only).
 
 ###### In System Metrics Mode, can I collect metrics for Linux Servers from a Windows Box?
 
 > Currently, an agent can only collect from servers of the same platform. For example: a windows agent can only collect data for Microsoft Windows Servers, and a Linux Agent can only collect data for Linux Servers.
+
+###### Which Windows Events do you look at when gathering user identity?
+
+> There are several events that identify user activity that may or may not be generated depending on the implementation of the environment. Therefore, the agent will requests different event IDs in a time sequenced order to gather user identity data. Currently, IPFIXify will examine event_id 4624, 4634, 4647, 6372, 6378, and 6379.
