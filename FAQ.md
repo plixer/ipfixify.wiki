@@ -25,3 +25,11 @@ This page contains a list of questions commonly asked by customers to the Plixer
 ###### Which Windows Events do you look at when gathering user identity?
 
 > There are several events that identify user activity that may or may not be generated depending on the implementation of the environment. Therefore, the agent will requests different event IDs in a time sequenced order to gather user identity data. Currently, IPFIXify will examine event_id 4624, 4634, 4647, 6372, 6378, and 6379.
+
+###### How do I see a verbose log of an individual Member?
+
+> There is a debug option available that generates a verbose log when polling an individual member in [System Metrics Mode](https://github.com/plixer/ipfixify/wiki/System-Metrics). Below is an example of how to use this option:
+
+`ipfixify.exe --syspoll <MEMBER_IP_ADDRESS> --config=path/ipfixify.cfg --verbose --debug`
+
+> Replace `<MEMBER_IP_ADDRESS>` with the IP Address of the member. By including the optional parameter `--debug` more information will be included in the output.
