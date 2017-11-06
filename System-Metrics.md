@@ -282,6 +282,13 @@ $VAR1 = {
   ]
 };
 ```
+##### Slow Active Directory Servers
+
+Sometimes Active Directory Servers are slow to respond whether it's latency due to the network or resource saturation. If profiling results show a low number of events processed per seconds, `chunking` can ask for smaller bite sizes of data at a time.
+
+To enable `chunking`, modify the [ipfixify.cfg](https://github.com/plixer/ipfixify/wiki/ipfixify.cfg) configuration file and add `chunking=1000`.
+
+The 1000 specifies the number of events to retrieve. This number can be raised or lowered as desired.
 
 ### Example configuration
 
