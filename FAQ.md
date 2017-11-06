@@ -33,3 +33,11 @@ This page contains a list of questions commonly asked by customers to the Plixer
 `ipfixify.exe --syspoll <MEMBER_IP_ADDRESS> --config=path/ipfixify.cfg --verbose --debug`
 
 > Replace `<MEMBER_IP_ADDRESS>` with the IP Address of the member. By including the optional parameter `--debug` more information will be included in the output.
+
+###### IPFIXify is taking too long and timing out collecting username or event log data. How do I fix that?
+
+> Sometimes Active Directory Servers are slow to respond whether it's latency due to the network or resource saturation. If profiling results show a low number of events processed per seconds, chunking can ask for smaller bite sizes of data at a time.
+>
+> To enable chunking, modify the ipfixify.cfg configuration file and add chunking=<NUMBER_OF_EVENTS>.
+>
+> Replace <NUMBER_OF_EVENTS> with the number of events to retrieve. 1000 is recommended to start. This number can be raised or lowered as desired.
