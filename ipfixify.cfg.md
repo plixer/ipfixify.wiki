@@ -23,6 +23,7 @@ The following options list below in alphabetical order are currently supported. 
 
 Option | Mode | Description
 ------ | ---- | -----------
+chunking | SysMetrics | When Active Directory Servers are very busy or slow to respond, chunking can grab chunks of eventlogs to parse when collecting eventlogs or username data.
 collector | All | The IP Address and port of the IPFIX Collector(s). Multiple collectors can be specified on additional lines collector=10.1.4.19:4739. It is recommended to using a <a href="https://www.plixer.com/Product/purchase-option/replicator.html">Replicator</a> if multiple collectors are specified.
 column | All | Defines the IPFIX column information in CSV format. If a field doesn't apply to the element, simply pass "". format is `"PEN", "ElementID", "Length", "Name", "Desc", "DataType", "Semantics", "Units", "RangeBegin", "RangeEnd"`. Each column is defined on a new line. Order matters. Flow data must be parsed in the same order as the columns.
 credentials | SysMetrics | When accessing remote machines, use the encoded credentials. Execute `ipfixify.exe --credentials=[PATH/TO/CFG]` to encode a username and password into the configuration file.
